@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://kha8sdialm03"]
+
+[ext_resource type="Script" uid="uid://dejct7tqtltm3" path="res://Scrips/slime.gd" id="1_3p8qt"]
+[ext_resource type="Texture2D" uid="uid://dso8lkqmoxrcj" path="res://Assets/dungeonSprites_ v1.5/slime_.png" id="2_w62i7"]
+[ext_resource type="AudioStream" uid="uid://bditr5chaotb1" path="res://Sounds and music/slime sound.mp3" id="3_w62i7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3usu"]
+atlas = ExtResource("2_w62i7")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrslx"]
+atlas = ExtResource("2_w62i7")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwgv1"]
+atlas = ExtResource("2_w62i7")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v16pe"]
+atlas = ExtResource("2_w62i7")
+region = Rect2(168, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tjbam"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3usu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrslx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwgv1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v16pe")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_va1v7"]
+size = Vector2(16, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i5b23"]
+size = Vector2(14, 8)
+
+[node name="Slime" type="Node2D" unique_id=1359347941]
+script = ExtResource("1_3p8qt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1101971428]
+sprite_frames = SubResource("SpriteFrames_tjbam")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.9500319
+
+[node name="Area2D" type="Area2D" parent="." unique_id=97366305]
+
+[node name="topSlime" type="CollisionShape2D" parent="Area2D" unique_id=792059128]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_va1v7")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1570964610]
+
+[node name="bottom" type="CollisionShape2D" parent="Area2D2" unique_id=369041557]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_i5b23")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=38720010]
+stream = ExtResource("3_w62i7")
+volume_db = 10.0
+autoplay = true
+max_distance = 100.0
+parameters/looping = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

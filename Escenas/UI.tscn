@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://budvw61xusbe1"]
+
+[ext_resource type="Texture2D" uid="uid://8yf1af6lb7oe" path="res://Assets/escenario/4 Animated objects/Coin.png" id="1_cfecb"]
+[ext_resource type="Script" uid="uid://bfpylf6f6tbx" path="res://Scrips/ui.gd" id="1_ysecq"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=932044744]
+script = ExtResource("1_ysecq")
+
+[node name="Control" type="Control" parent="." unique_id=459244732]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=990071243]
+layout_mode = 0
+offset_left = 24.0
+offset_top = -2.0
+offset_right = 64.0
+offset_bottom = 29.0
+theme_override_font_sizes/font_size = 22
+text = "00"
+
+[node name="Node2D" type="Node2D" parent="Control/Label" unique_id=794115271]
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Label/Node2D" unique_id=1091394514]
+position = Vector2(-10, 13.000001)
+scale = Vector2(2.6549573, 2.811131)
+texture = ExtResource("1_cfecb")
+hframes = 4

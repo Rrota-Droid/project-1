@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dwa04pip2xkrd"]
+
+[node name="Label" type="Label" unique_id=1296482411]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Zona en desarrollo , porfavor reseteate"

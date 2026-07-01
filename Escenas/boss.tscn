@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cqvhkwkvm11s3"]
+
+[ext_resource type="Script" uid="uid://bo2as2j1dih3e" path="res://Scrips/boss.gd" id="1_xvil4"]
+[ext_resource type="Texture2D" uid="uid://cv0h4t8iqfrvg" path="res://Assets/Bosses/Kitsune/Idle_2.png" id="2_bnrrr"]
+[ext_resource type="AudioStream" uid="uid://bf2fv8iunk21m" path="res://Sounds and music/Fox laugh.mp3" id="3_bnrrr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tukr"]
+atlas = ExtResource("2_bnrrr")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sewtc"]
+atlas = ExtResource("2_bnrrr")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq83r"]
+atlas = ExtResource("2_bnrrr")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20jec"]
+atlas = ExtResource("2_bnrrr")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssqwm"]
+atlas = ExtResource("2_bnrrr")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjlfs"]
+atlas = ExtResource("2_bnrrr")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_glgsg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4tukr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sewtc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq83r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20jec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssqwm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjlfs")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d7xb0"]
+size = Vector2(50, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35iua"]
+size = Vector2(49, 58)
+
+[node name="Boss" type="Node2D" unique_id=1572912266]
+script = ExtResource("1_xvil4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1876224361]
+position = Vector2(-8, -1)
+sprite_frames = SubResource("SpriteFrames_glgsg")
+autoplay = "default"
+frame_progress = 0.74363506
+flip_h = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1552235458]
+
+[node name="topBoss" type="CollisionShape2D" parent="Area2D" unique_id=227769437]
+position = Vector2(-11, -3)
+shape = SubResource("RectangleShape2D_d7xb0")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=318236665]
+
+[node name="bottomBoss" type="CollisionShape2D" parent="Area2D2" unique_id=1318216071]
+position = Vector2(-10.5, 35)
+shape = SubResource("RectangleShape2D_35iua")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=142770143]
+stream = ExtResource("3_bnrrr")
+volume_db = 7.0
+autoplay = true
+max_distance = 400.0
+parameters/looping = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

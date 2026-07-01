@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://q33i0hbey2p3"]
+
+[ext_resource type="Script" uid="uid://dwu65v534g75n" path="res://Scrips/coin.gd" id="1_gipud"]
+[ext_resource type="Texture2D" uid="uid://8yf1af6lb7oe" path="res://Assets/escenario/4 Animated objects/Coin.png" id="1_soira"]
+[ext_resource type="AudioStream" uid="uid://bpkv0o3fyr5kc" path="res://Sounds and music/coin.mp3" id="3_6yp31"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6yp31"]
+radius = 5.0
+height = 10.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gipud"]
+atlas = ExtResource("1_soira")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yp31"]
+atlas = ExtResource("1_soira")
+region = Rect2(10, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdm8x"]
+atlas = ExtResource("1_soira")
+region = Rect2(20, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kh0p"]
+atlas = ExtResource("1_soira")
+region = Rect2(30, 0, 10, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h1tma"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gipud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yp31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdm8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8kh0p")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Coin" type="Area2D" unique_id=1497219791]
+script = ExtResource("1_gipud")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1020065749]
+position = Vector2(6, 6)
+shape = SubResource("CapsuleShape2D_6yp31")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1088399474]
+position = Vector2(6, 5)
+sprite_frames = SubResource("SpriteFrames_h1tma")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.53374696
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1528383107]
+stream = ExtResource("3_6yp31")
+volume_db = 8.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

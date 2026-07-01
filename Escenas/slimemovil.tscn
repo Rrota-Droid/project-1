@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://8dbb40lh2a0f"]
+
+[ext_resource type="Script" uid="uid://bywknk01i7ypn" path="res://Scrips/slime_movil.gd" id="1_t0cjd"]
+[ext_resource type="Texture2D" uid="uid://dso8lkqmoxrcj" path="res://Assets/dungeonSprites_ v1.5/slime_.png" id="2_i5okw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_njin2"]
+atlas = ExtResource("2_i5okw")
+region = Rect2(96, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mlcp"]
+atlas = ExtResource("2_i5okw")
+region = Rect2(120, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t78ut"]
+atlas = ExtResource("2_i5okw")
+region = Rect2(144, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojdev"]
+atlas = ExtResource("2_i5okw")
+region = Rect2(168, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qjc8b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_njin2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mlcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t78ut")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojdev")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhobe"]
+size = Vector2(14, 10)
+
+[node name="slimemovil" type="Node2D" unique_id=186192003]
+
+[node name="Slime_Movil" type="CharacterBody2D" parent="." unique_id=989015145]
+script = ExtResource("1_t0cjd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Slime_Movil" unique_id=1401279168]
+position = Vector2(0, 0.5)
+scale = Vector2(1, 1.0416666)
+sprite_frames = SubResource("SpriteFrames_qjc8b")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.8184064
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Slime_Movil" unique_id=619122513]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_bhobe")
+
+[node name="Izquierda" type="RayCast2D" parent="Slime_Movil" unique_id=622752757]
+position = Vector2(0, 7)
+target_position = Vector2(-40, 0)
+
+[node name="Derecha" type="RayCast2D" parent="Slime_Movil" unique_id=248219518]
+position = Vector2(0, 7)
+target_position = Vector2(40, 0)
